@@ -1,59 +1,95 @@
 # FastVision
 
-Aplicacao Streamlit para visao computacional local com YOLO e reconhecimento facial com OpenCV.
-
 <p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-blue">
-  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-App-red">
-  <img alt="OpenCV" src="https://img.shields.io/badge/OpenCV-Vision-orange">
-  <img alt="YOLO" src="https://img.shields.io/badge/YOLO-Object%20Detection-success">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white">
+  <img alt="YOLO11" src="https://img.shields.io/badge/Ultralytics-YOLO11-00FFFF">
+  <img alt="OpenCV" src="https://img.shields.io/badge/OpenCV-Haar%20%2B%20LBPH-5C3EE8?logo=opencv&logoColor=white">
+  <img alt="SQLite" src="https://img.shields.io/badge/SQLite-Local%20DB-003B57?logo=sqlite&logoColor=white">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-green">
 </p>
 
-## At a glance
+Aplicação local de **Visão Computacional em Tempo Real** construída com **Streamlit**, **Ultralytics YOLO11** e **OpenCV**, unindo detecção de objetos, cadastro e reconhecimento facial (Haar Cascade + LBPH), persistência em SQLite e exportação de eventos em **CSV**, **JSON** e vídeo anotado.
 
-| Signal | Value |
+---
+
+## Visão Geral
+
+| Aspecto | Detalhes |
 |---|---|
-| Focus | Local computer vision and face recognition |
-| Main stack | Streamlit, YOLO, OpenCV, SQLite |
-| Output | Real-time detection and export tools |
-| Strength | Practical CV app with an end-user interface |
+| **Foco** | Visão computacional local em tempo real (Webcam / RTSP) |
+| **Detecção de Objetos** | Ultralytics YOLO11 (`yolo11n.pt` e `yolo11s.pt`) |
+| **Reconhecimento Facial** | Haar Cascade + LBPH (`opencv-contrib-python`) |
+| **Persistência** | Banco SQLite (`data/app.db`) + galeria local de imagens |
+| **Saídas** | Stream anotado, gravação de vídeo e logs em `CSV` / `JSON` |
 
-## Funcionalidades
+---
 
-- Deteccao de objetos com YOLO/Ultralytics.
-- Cadastro de pessoas e imagens em SQLite.
-- Deteccao de faces com Haar Cascade.
-- Treinamento de reconhecedor facial LBPH (`opencv-contrib-python`).
-- Reconhecimento por nome em webcam ou RTSP.
-- Exportacao de registros em CSV ou JSON.
-- Opcao de gravar video anotado.
+## Arquitetura Modular
 
-## Estrutura
+```mermaid
+flowchart LR
+    A[Webcam / Stream RTSP] --> B[app.py - Interface Streamlit]
+    B --> C[yolo_backend.py - YOLO11]
+    B --> D[face_recog.py - Haar + LBPH]
+    D --> E[db.py - SQLite people/images]
+    C --> F[Frame Anotado + Logs]
+    D --> F
+    F --> G[exporters.py - CSV / JSON / Vídeo]
+```
+
+---
+
+## Principais Funcionalidades
+
+- **Detecção de Objetos com YOLO11 (`yolo_backend.py`)**:
+  - Suporte aos pesos `yolo11n.pt` (mais rápido em CPU) e `yolo11s.pt` (maior precisão).
+  - Parâmetros configuráveis via `PredictConfig`: `conf`, `iou`, `imgsz`, `max_det`, filtro de classes e seleção de dispositivo (`cpu` / `cuda`).
+- **Cadastro e Reconhecimento Facial (`face_recog.py` + `db.py`)**:
+  - Cadastro de pessoas e gerenciamento de imagens em **SQLite** (`people` e `images` em `data/app.db`).
+  - Detecção de faces com **Haar Cascade** (`assets/haarcascade_frontalface_default.xml`) e pré-processamento `160x160` em escala de cinza.
+  - Treinamento local de reconhecedor **LBPH** (`cv2.face.LBPHFaceRecognizer_create`) com ajuste de `threshold` de distância para classificar rostos conhecidos vs. `desconhecido`.
+- **Monitoramento Live & Exportação (`app.py` + `exporters.py`)**:
+  - Captura via **Webcam** local ou URL **RTSP**.
+  - Gravação opcional de vídeo anotado.
+  - Exportação estruturada das detecções por frame em **CSV** (`export_csv`) e **JSON** (`export_json`).
+
+---
+
+## Estrutura do Projeto
 
 ```text
 FastVision/
-|-- app.py
-|-- db.py
-|-- exporters.py
-|-- face_recog.py
-|-- yolo_backend.py
-|-- requirements.txt
-|-- assets/
-|   `-- haarcascade_frontalface_default.xml
-|-- yolo11n.pt
-|-- yolo11s.pt
-`-- README.md
+├── app.py                                   # Aplicação principal Streamlit (abas Cadastro e Live)
+├── yolo_backend.py                          # Wrapper Ultralytics YOLO e PredictConfig
+├── face_recog.py                            # Detecção (Haar Cascade) e reconhecimento (LBPH)
+├── db.py                                    # Camada SQLite (pessoas e caminhos de imagens)
+├── exporters.py                             # Exportação de registros em CSV e JSON
+├── assets/
+│   └── haarcascade_frontalface_default.xml  # Classificador Haar Cascade para faces
+├── yolo11n.pt                               # Pesos YOLO11 Nano
+├── yolo11s.pt                               # Pesos YOLO11 Small
+├── requirements.txt                         # Dependências Python
+├── LICENSE                                  # Licença do projeto
+└── README.md                                # Documentação
 ```
+
+---
 
 ## Requisitos
 
-- Python 3.10+.
-- Webcam ou URL RTSP opcional.
-- Pesos YOLO presentes na pasta (`yolo11n.pt` ou `yolo11s.pt`).
-- Haar Cascade em `assets/haarcascade_frontalface_default.xml`.
+- **Python 3.10+**
+- Webcam local ou câmera/stream compatível com **RTSP**
+- Pesos YOLO11 (`yolo11n.pt` ou `yolo11s.pt`) na raiz do projeto
+- Arquivo `assets/haarcascade_frontalface_default.xml`
 
-## Instalacao
+> **Importante:** utilize apenas `opencv-contrib-python` (não `opencv-python`), pois o algoritmo **LBPH** depende do módulo `cv2.face`.
 
+---
+
+## Instalação
+
+**Windows (PowerShell/CMD):**
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
@@ -61,8 +97,7 @@ python -m pip install -U pip
 python -m pip install -r requirements.txt
 ```
 
-No Linux/macOS:
-
+**Linux / macOS:**
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -70,29 +105,30 @@ python -m pip install -U pip
 python -m pip install -r requirements.txt
 ```
 
-Use apenas `opencv-contrib-python`, porque o LBPH depende de `cv2.face`.
+---
 
-## Como rodar
+## Como Usar
 
+Inicie a aplicação Streamlit:
 ```bash
 python -m streamlit run app.py
 ```
+Acesse no navegador o endereço exibido no terminal (por padrão, `http://localhost:8501`).
 
-Acesse o endereco informado pelo Streamlit, normalmente `http://localhost:8501`.
+### Fluxo Recomendado
+1. **Aba Cadastro**: cadastre o nome da pessoa e envie imagens com o rosto bem visível.
+2. **Treinamento**: atualize/treine o reconhecedor facial LBPH com as amostras salvas no SQLite.
+3. **Aba Live**: selecione a fonte de vídeo (**Webcam** ou **RTSP**).
+4. **Ajustes na Sidebar**: escolha o modelo (`yolo11n.pt` ou `yolo11s.pt`), `conf`, `iou`, `imgsz` e o `threshold` do reconhecimento facial.
+5. **Captura e Exportação**: inicie o stream e exporte os registros em **CSV/JSON** ou grave o vídeo anotado.
 
-## Fluxo de uso
+---
 
-1. Abra a aba de cadastro.
-2. Cadastre uma pessoa e envie imagens com rosto visivel.
-3. Treine ou atualize o modelo de reconhecimento.
-4. Abra a aba Live.
-5. Escolha webcam ou RTSP.
-6. Ajuste confianca, IoU e tamanho de imagem.
-7. Inicie a captura e exporte CSV/JSON se necessario.
+## Solução de Problemas
 
-## Solucao de problemas
-
-- `ModuleNotFoundError: ultralytics`: instale as dependencias no mesmo ambiente em que roda o Streamlit.
-- `cv2.face nao existe`: remova `opencv-python` e instale `opencv-contrib-python`.
-- Haar Cascade nao encontrado: confirme o arquivo XML em `assets/`.
-- Baixa performance em CPU: use `yolo11n.pt` e `imgsz` 416 ou 480.
+| Erro / Sintoma | Causa provável | Como resolver |
+|---|---|---|
+| `ModuleNotFoundError: ultralytics` | Dependências instaladas fora do ambiente ativo | Ative a `.venv` e execute `pip install -r requirements.txt` |
+| `AttributeError: module 'cv2' has no attribute 'face'` | `opencv-python` instalado no lugar do `contrib` | Desinstale `opencv-python` e instale `opencv-contrib-python` |
+| `FileNotFoundError` no Haar Cascade | XML ausente em `assets/` | Confirme `assets/haarcascade_frontalface_default.xml` |
+| FPS baixo em CPU | Modelo pesado ou resolução alta | Use `yolo11n.pt` e reduza `imgsz` para `416` ou `480` |
