@@ -1,46 +1,83 @@
-# Machine Learning
-
-Colecao de notebooks basicos de Machine Learning.
+# Machine Learning — Fundamentos & Projetos Práticos
 
 <p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-Notebooks-blue">
-  <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-Study%20Base-orange">
-  <img alt="ML" src="https://img.shields.io/badge/Machine%20Learning-Fundamentals-success">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white">
+  <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-Notebooks-F37626?logo=jupyter&logoColor=white">
+  <img alt="scikit-learn" src="https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikit-learn&logoColor=white">
+  <img alt="ML" src="https://img.shields.io/badge/Machine%20Learning-Supervisionado%20%26%20Clusterização-success">
 </p>
 
-## At a glance
+Coleção estruturada de projetos práticos de **Machine Learning** cobrindo regressão, classificação, processamento de linguagem natural (NLP), clusterização não supervisionada e árvores de decisão — com datasets reais/clássicos, notebooks comentados e relatórios exploratórios em HTML.
 
-| Signal | Value |
+---
+
+## Visão Geral
+
+| Aspecto | Detalhes |
 |---|---|
-| Focus | Foundational supervised learning exercises |
-| Main stack | Jupyter, Python, scikit-learn |
-| Output | Study notebooks and small data examples |
-| Strength | Clear progression through ML basics |
+| **Foco** | Fundamentos de ML supervisionado, não supervisionado e NLP |
+| **Stack principal** | `Python`, `Jupyter`, `scikit-learn`, `Pandas`, `NumPy`, `Matplotlib`, `Seaborn`, `NLTK` |
+| **Entregáveis** | Notebooks `.ipynb`, datasets `.csv` e relatórios exploratórios `.html` |
+| **Progressão** | 7 projetos práticos organizados por algoritmo e tipo de problema |
 
-## Projetos
+---
 
-| Pasta | Tema | Arquivo principal |
-| --- | --- | --- |
-| `1-Ecomerce_Regressao_linear` | Regressao linear para dados de ecommerce | `Projeto_Ecomerce.ipynb` |
-| `2-Regressao_logistica_Projeto` | Regressao logistica para anuncios | `Projeto_Regressao_Logistica.ipynb` |
-| `3-Classificacao_Sentimentos_Naive Bayes` | Sentimentos com Naive Bayes | `Nayve_Bayes.ipynb` |
-| `4-SVM_classificador_musicas` | Classificacao com SVM | `Machine Learning-SVM.ipynb` |
-| `5-Clusterizacao_Flores_Iris_K-Means` | Clusterizacao com K-Means | `K-Means Iris.ipynb` |
-| `6-Naive_Bayes_Analise_Sentimentos` | Analise de sentimentos com Naive Bayes | `Nayve_Bayes.ipynb` |
-| `7-Arvore_decisao_flores_iris` | Arvore de decisao na base Iris | `Arvore-decisao.ipynb` |
+## Mapa de Algoritmos
 
-## Como executar
+```mermaid
+flowchart TB
+    ML[Machine Learning] --> SUP[Supervisionado]
+    ML --> NSUP[Não Supervisionado]
 
-Abra os notebooks no Jupyter, JupyterLab ou VS Code e execute as celulas em ordem.
+    SUP --> REG[Regressão Linear<br/>1 - Ecommerce]
+    SUP --> CLS[Classificação]
+    CLS --> LOG[Regressão Logística<br/>2 - Anúncios]
+    CLS --> NB[Naive Bayes NLP<br/>3 & 6 - Tweets]
+    CLS --> SVM[SVM<br/>4 - Músicas]
+    CLS --> DT[Árvore de Decisão<br/>7 - Iris]
 
-Dependencias comuns:
-
-```bash
-python -m pip install pandas numpy scikit-learn matplotlib seaborn jupyter
+    NSUP --> KM[K-Means Clustering<br/>5 - Iris]
 ```
 
-Alguns notebooks de NLP podem precisar tambem de:
+---
 
+## Catálogo de Projetos
+
+| # | Pasta | Algoritmo / Técnica | Tipo de Problema | Principais Arquivos |
+|---|---|---|---|---|
+| 1 | [1-Ecomerce_Regressao_linear](./1-Ecomerce_Regressao_linear) | Regressão Linear | Regressão | `Projeto_Ecomerce.ipynb`, `Ecommerce.csv`, `relatorio_ecommerce.html` |
+| 2 | [2-Regressao_logistica_Projeto](./2-Regressao_logistica_Projeto) | Regressão Logística | Classificação Binária | `Projeto_Regressão_Logística.ipynb`, `advertising.csv`, `relatorio_dos_anuncios_v1.html` |
+| 3 | [3-Classificação_Sentimentos_Naive Bayes](./3-Classifica%C3%A7%C3%A3o_Sentimentos_Naive%20Bayes) | Naive Bayes | NLP / Análise de Sentimentos | `Nayve_Bayes.ipynb`, `Tweets_Mg.csv` |
+| 4 | [4-SVM_classificador_musicas](./4-SVM_classificador_musicas) | Support Vector Machine (SVM) | Classificação | `Machine Learning-SVM.ipynb`, `data.csv` |
+| 5 | [5-Clusterização_Flores_Iris_K-Means](./5-Clusteriza%C3%A7%C3%A3o_Flores_Iris_K-Means) | K-Means | Clusterização (Não Supervisionado) | `K-Means Iris.ipynb`, `iris.csv`, `iris-data-set.png` |
+| 6 | [6-Naive_Bayes_Analise_Sentimentos](./6-Naive_Bayes_Analise_Sentimentos) | Naive Bayes | NLP / Análise de Sentimentos | `Nayve_Bayes.ipynb`, `Tweets_Mg.csv` |
+| 7 | [7-Arvore_decisao_flores_iris](./7-Arvore_decisao_flores_iris) | Árvore de Decisão | Classificação Multiclasse | `Arvore-decisao.ipynb`, `imagens/min-samples-split.png` |
+
+---
+
+## Como Executar
+
+### 1. Criar ambiente virtual e instalar dependências
 ```bash
-python -m pip install nltk
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# Linux/macOS:
+# source .venv/bin/activate
+
+python -m pip install -U pip
+python -m pip install pandas numpy scikit-learn matplotlib seaborn jupyter nltk
 ```
+
+### 2. Abrir os notebooks
+```bash
+jupyter lab
+```
+Ou abra diretamente a pasta no **VS Code** com a extensão oficial do Jupyter e execute as células em ordem dentro de cada subprojeto.
+
+---
+
+## Observações
+
+- Os arquivos `relatorio_ecommerce.html` e `relatorio_dos_anuncios_v1.html` (projetos 1 e 2) podem ser abertos diretamente no navegador para visualizar a análise exploratória (EDA) gerada para os datasets.
+- Nos projetos de análise de sentimentos (3 e 6), caso utilize recursos adicionais do `nltk` (como stopwords/tokenizers), execute `nltk.download(...)` conforme indicado no notebook.
