@@ -106,3 +106,4 @@ python -m streamlit run app.py   # for Streamlit apps
 ## Contact
 
 - **GitHub:** [CostaPaiiva](https://github.com/CostaPaiiva)
+- **LinkedIn:** [thiagopaiiva](https://www.linkedin.com/in/thiagopaiiva/)
